@@ -9,9 +9,6 @@ math: true
 {% include embed/youtube.html id='Mcy-LlcD8jI' %}
 _MIT OpenCourseWare 6.801 20강 원본 영상 (영어)_
 
-> **한 줄 요약:** 사진 두 장만 있으면 크기를 알 수 없으니, 두 카메라 사이에서 찾을 숫자는 6개가 아니라 **5개**이고 짝지은 점도 **5쌍**이면 됩니다. 핵심은 "두 광선과 기준선이 **한 평면 위**에 있어야 한다"는 조건 하나입니다. 다만 장면이 **한 장 쌍곡면**이나 **평면 두 장**을 닮으면 답이 여러 개가 되거나 크게 흔들립니다.
-{: .prompt-info }
-
 ## 1. 구를 칸으로 나누기
 
 _▶ [0:00부터 보기](https://www.youtube.com/watch?v=Mcy-LlcD8jI&t=0s) · Tessellating spheres_

@@ -9,9 +9,6 @@ math: true
 {% include embed/youtube.html id='R8O0vlHBeNc' %}
 _MIT OpenCourseWare 6.801 17강 원본 영상 (영어). 아래 소제목은 영상의 챕터와 같은 순서이고, ▶ 링크를 누르면 그 장면부터 재생됩니다._
 
-> **한 줄 요약:** 같은 점들을 서로 다른 두 기준(좌표계)에서 따로 쟀다면, 그 숫자들만 보고 두 기준 사이의 **회전과 이동**을 거꾸로 찾을 수 있습니다. 무게중심끼리 먼저 맞추면 이동이 따로 떨어져 나가니까, 남는 회전 3개만 찾으면 됩니다.
-{: .prompt-info }
-
 ## 1. 사진 측량 소개
 
 _▶ [0:00부터 보기](https://www.youtube.com/watch?v=R8O0vlHBeNc&t=0s) · Introduction to photogrammetry_

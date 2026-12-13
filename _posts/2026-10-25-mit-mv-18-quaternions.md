@@ -9,9 +9,6 @@ math: true
 {% include embed/youtube.html id='uiG6KY0Cqd8' %}
 _MIT OpenCourseWare 6.801 18강 원본 영상 (영어). 아래 소제목은 영상의 챕터 순서 그대로이고, ▶ 링크를 누르면 그 장면부터 볼 수 있습니다._
 
-> **한 줄 요약:** 회전은 순서를 바꾸면 결과가 달라지고, 적는 방법마다 약점이 있습니다. **단위 사원수**(숫자 네 개, 길이 1)로 적으면 회전을 합치기도, 벡터를 돌리기도, 미분하기도 쉬워집니다. 덕분에 지난 강의에서 막힌 절대 방향의 회전이 **4×4 행렬의 고유벡터 하나**로 풀립니다.
-{: .prompt-info }
-
 ## 1. 회전은 왜 까다로운가
 
 _▶ [0:00부터 보기](https://www.youtube.com/watch?v=uiG6KY0Cqd8&t=0s) · Challenges of rotation_

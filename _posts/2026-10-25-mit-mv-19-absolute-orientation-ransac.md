@@ -9,9 +9,6 @@ math: true
 {% include embed/youtube.html id='kigLhcTm_gg' %}
 _MIT OpenCourseWare 6.801 19강 원본 영상 (영어)_
 
-> **한 줄 요약:** 두 점 구름을 맞출 때 **이동**은 무게중심 차이, **배율**은 두 구름 크기의 비, **회전**은 4×4 행렬 하나의 가장 큰 고유값으로, 셋 다 식 한 번으로 바로 나옵니다. 다만 최소제곱은 튀는 점 몇 개에 크게 휘둘리므로, 실전에서는 **RANSAC**으로 믿을 만한 점만 골라 낸 뒤 풉니다.
-{: .prompt-info }
-
 ## 1. 회전에 단위 사원수를 쓰는 이유
 
 _▶ [0:00부터 보기](https://www.youtube.com/watch?v=kigLhcTm_gg&t=0s) · Quaternions for rotation_

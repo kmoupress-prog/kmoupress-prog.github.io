@@ -4,9 +4,6 @@ date: 2026-10-11 00:30:00 +0900
 categories: [Projects, Stack-chan]
 ---
 
-> **한 줄 요약:** 케이 스택짱을 만드는 과정을 짧은 영상으로 정리했습니다.
-{: .prompt-info }
-
 ## 영상
 
 <iframe

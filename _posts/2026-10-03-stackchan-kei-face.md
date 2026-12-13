@@ -4,9 +4,6 @@ date: 2026-10-03 20:00:00 +0900
 categories: [Projects, Stack-chan]
 ---
 
-> **한 줄 요약:** 책상 위 작은 로봇 스택짱의 얼굴을 블루 아카이브 케이(로봇 몸일 때의 모니터 얼굴)로 바꾸고, 표정도 케이 성격에 맞게 다듬었습니다.
-{: .prompt-info }
-
 ## 스택짱이 뭐예요?
 
 [스택짱(Stack-chan)](https://github.com/stack-chan/stack-chan)은 손바닥만 한 화면에 얼굴이 뜨고, 고개를 움직이며 말하는 작은 탁상 로봇입니다.

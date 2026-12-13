@@ -9,9 +9,6 @@ math: true
 {% include embed/youtube.html id='x4F1oqm7ETk' %}
 _MIT OpenCourseWare 6.801 22강 원본 영상 (영어)_
 
-> **한 줄 요약:** 위치를 아는 표지 세 개가 사진에 보이면, 표지들 사이의 **각도**만으로 내 위치(후보 2개)와 자세를 구할 수 있습니다. 카메라와 표지가 여럿이면 모두를 한꺼번에 다듬는 **번들 조정**을 씁니다. 강의 후반은 3D 인식으로 넘어가, 물체의 겉면을 **법선 방향별 넓이**로 구 위에 펼친 **확장 가우스 영상**을 소개합니다.
-{: .prompt-info }
-
 ## 1. 방향 문제 들어가기
 
 _▶ [0:00부터 보기](https://www.youtube.com/watch?v=x4F1oqm7ETk&t=0s) · Introduction to orientation_

@@ -9,9 +9,6 @@ math: true
 {% include embed/youtube.html id='-n0cXgPSwOw' %}
 _MIT OpenCourseWare 6.801 21강 원본 영상 (영어)_
 
-> **한 줄 요약:** 카메라 보정은 "위치를 아는 점들이 사진 어디에 찍혔나"로 카메라의 초점거리, 주점, 렌즈 왜곡을 알아내는 일입니다. Tsai의 방법은 **점의 방향(가로세로 비율)만 보면 어려운 미지수들이 한꺼번에 사라지니까** 대부분을 곱하고 더하는 식으로 풀고, 남은 것만 반복 계산으로 다듬습니다. 단, 과녁을 **정면으로만** 찍으면 초점거리와 거리를 구별할 수 없습니다.
-{: .prompt-info }
-
 ## 1. 상대 방향
 
 _▶ [0:00부터 보기](https://www.youtube.com/watch?v=-n0cXgPSwOw&t=0s) · Relative orientation_
