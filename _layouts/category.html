@@ -1,34 +1,9 @@
 ---
 layout: default
 ---
-
-<!-- Override of Chirpy 7.6.0 category page: same photo-card grid as the home page. -->
-
-<section id="page-category" class="home-posts">
-  <h1 class="category-title">
-    {{ page.title }}<span class="category-count">{{ page.posts | size }}</span>
-  </h1>
-
-  <div class="post-grid">
-    {% for post in page.posts %}
-      {% assign label = post.categories | last %}
-      <article class="post-card">
-        <a href="{{ post.url | relative_url }}">
-          {% capture thumb %}{% include post-thumb.html post=post %}{% endcapture %}{% assign thumb = thumb | strip %}
-          <div class="post-card-thumb{% if thumb == '' %} is-empty{% endif %}">
-            {% if thumb != '' %}
-              <img src="{{ thumb }}" alt="{{ post.title | xml_escape }}" loading="lazy">
-            {% else %}
-              <span>{{ label | default: site.title | upcase }}</span>
-            {% endif %}
-          </div>
-          <h3 class="post-card-title">{{ post.title }}</h3>
-          <div class="post-card-meta">
-            {% if label %}<span class="post-card-label">{{ label | upcase }}</span>{% endif %}
-            <span class="post-card-date">{{ post.date | date: '%Y.%m.%d' }}</span>
-          </div>
-        </a>
-      </article>
-    {% endfor %}
-  </div>
-</section>
+{% assign heading = page.title %}{% assign items = page.posts %}<h1>{{ heading | escape }} <small>({{ items.size }})</small></h1>
+{% for post in items %}
+<article class="entry"><small>{{ post.categories | join: ' / ' | escape }} · {{ post.date | date: '%Y.%m.%d' }}</small>
+<h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+<p>{{ post.description | default: post.excerpt | strip_html | truncate: 150 | escape }}</p></article>
+{% endfor %}

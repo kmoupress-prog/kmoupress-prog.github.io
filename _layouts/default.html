@@ -8,12 +8,7 @@ layout: compress
 
 {% include lang.html %}
 
-<!--
-  Override of Chirpy 7.6.0 default layout: a full-width page with a dark top menu bar
-  (site-header.html) and a dark footer bar (site-footer.html). The Chirpy sidebar stays as the
-  mobile drawer, and the topbar keeps search + breadcrumb, because Chirpy's scripts expect those
-  elements.
--->
+
 <html
   lang="{{ page.lang | default: site.alt_lang | default: site.lang }}"
   {%- if site.theme_mode == 'light' or site.theme_mode == 'dark' -%}
@@ -22,11 +17,26 @@ layout: compress
 >
   {% include head.html lang=lang %}
 
-  <body>
+  <body class="notes">
     {% include sidebar.html lang=lang %}
 
     <div class="site-box d-flex flex-column">
-      {% include site-header.html lang=lang %}
+      <header class="mast"><nav><a href="{{ '/' | relative_url }}">{{ site.title }}</a>{% for tab in site.tabs %}{% unless tab.url == '/tags/' or tab.url == '/archives/' %}{% continue %}{% endunless %}<a href="{{ tab.url | relative_url }}">{% if tab.url == '/tags/' %}태그{% else %}아카이브{% endif %}</a>{% endfor %}</nav></header>
+<div class="paper-grid flex-grow-1"><aside class="catalog"><header><img src="{{ site.avatar | relative_url }}" alt=""><strong>{{ site.title }}</strong><p>{{ site.tagline }}</p></header>
+<details open><summary>카테고리</summary><nav aria-label="카테고리">
+<a href="{{ '/' | relative_url }}">전체 게시글 <span>{{ site.posts.size }}</span></a>
+{% for g in site.sidebar_categories %}
+{% if site.categories[g.name] %}
+{% assign names = g.name | split: '|||' | concat: g.children %}
+{% for item in names %}
+{% if site.categories[item] %}
+{% capture path %}/categories/{{ item | slugify | url_encode }}/{% endcapture %}
+<a class="{% unless forloop.first %}sub{% endunless %}{% if page.title == item or page.categories contains item %} on{% endif %}" href="{{ path | relative_url }}">{{ item | escape }} <span>{{ site.categories[item].size }}</span></a>
+{% endif %}
+{% endfor %}
+{% endif %}
+{% endfor %}</nav></details></aside>
+<script>const notesMenu=document.querySelector('.catalog details');const notesWide=matchMedia('(min-width:1001px)');function fitMenu(){notesMenu.open=notesWide.matches}fitMenu();notesWide.addEventListener('change',fitMenu);</script>
 
       <div id="main-wrapper" class="d-flex justify-content-center flex-grow-1">
         <div class="container d-flex flex-column px-3 px-md-4 px-lg-5">
@@ -85,7 +95,7 @@ layout: compress
         </aside>
       </div>
 
-      {% include site-footer.html lang=lang %}
+      </div>{% include site-footer.html lang=lang %}
     </div>
 
     <div id="mask" class="d-none position-fixed w-100 h-100 z-1"></div>
@@ -94,7 +104,7 @@ layout: compress
       {% include_cached notification.html lang=lang %}
     {% endif %}
 
-    <!-- Embedded scripts -->
+    {% if page.paper %}<template id="paper-card"><div class="paper-info">{{ page.paper.venue | escape }} · {{ page.paper.authors | escape }}<br>{% for link in page.paper.links %}<a href="{{ link[1] | escape }}">{{ link[0] | escape }}</a> {% endfor %}</div></template><script>document.querySelector('main h1')?.after(document.getElementById('paper-card').content.cloneNode(true));</script>{% endif %}
 
     {% for _include in layout.script_includes %}
       {% assign _include_path = _include | append: '.html' %}
