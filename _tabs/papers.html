@@ -1,0 +1,20 @@
+---
+title: 논문
+layout: default
+icon: fas fa-book-open
+order: 1
+permalink: /papers/
+---
+{% include paper-posts.html %}
+<h1>논문 <small>({{ papers.size }})</small></h1>
+{% for post in papers %}
+<article class="entry">
+  <small>{{ post.date | date: '%Y.%m.%d' }}{% if post.paper.venue %} · {{ post.paper.venue | escape }}{% endif %}</small>
+  <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+  {% if post.paper.authors %}<p>{{ post.paper.authors | escape }}</p>{% endif %}
+  {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+  {% for link in post.paper.links %}<a class="me-3" href="{{ link[1] | escape }}">{{ link[0] | escape }}</a>{% endfor %}
+</article>
+{% else %}
+<p class="entry text-muted">아직 등록된 논문이 없습니다.</p>
+{% endfor %}

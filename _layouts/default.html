@@ -21,10 +21,12 @@ layout: compress
     {% include sidebar.html lang=lang %}
 
     <div class="site-box d-flex flex-column">
-      <header class="mast"><nav><a href="{{ '/' | relative_url }}">{{ site.title }}</a>{% for tab in site.tabs %}{% unless tab.url == '/tags/' or tab.url == '/archives/' %}{% continue %}{% endunless %}<a href="{{ tab.url | relative_url }}">{% if tab.url == '/tags/' %}태그{% else %}아카이브{% endif %}</a>{% endfor %}</nav></header>
+      <header class="mast"><nav><a href="{{ '/' | relative_url }}">{{ site.title }}</a><a href="{{ '/papers/' | relative_url }}">논문</a>{% for tab in site.tabs %}{% unless tab.url == '/tags/' or tab.url == '/archives/' %}{% continue %}{% endunless %}<a href="{{ tab.url | relative_url }}">{% if tab.url == '/tags/' %}태그{% else %}아카이브{% endif %}</a>{% endfor %}</nav></header>
 <div class="paper-grid flex-grow-1"><aside class="catalog"><header><img src="{{ site.avatar | relative_url }}" alt=""><strong>{{ site.title }}</strong><p>{{ site.tagline }}</p></header>
 <details open><summary>카테고리</summary><nav aria-label="카테고리">
 <a href="{{ '/' | relative_url }}">전체 게시글 <span>{{ site.posts.size }}</span></a>
+{% include paper-posts.html %}
+<a href="{{ '/papers/' | relative_url }}"{% if page.url == '/papers/' or page.paper or page.categories contains '논문' or page.categories contains '논문리뷰' %} class="on"{% endif %}>논문 <span>{{ papers.size }}</span></a>
 {% for g in site.sidebar_categories %}
 {% if site.categories[g.name] %}
 {% assign names = g.name | split: '|||' | concat: g.children %}

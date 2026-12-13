@@ -1,0 +1,6 @@
+{% assign papers = '' | split: ',' %}
+{% for article in site.posts %}
+  {% if article.paper or article.categories contains '논문' or article.categories contains '논문리뷰' %}
+    {% assign papers = papers | push: article %}
+  {% endif %}
+{% endfor %}
