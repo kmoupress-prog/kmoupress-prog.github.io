@@ -6,4 +6,6 @@ layout: default
 <article class="entry"><small>{{ post.categories | join: ' / ' | escape }} · {{ post.date | date: '%Y.%m.%d' }}</small>
 <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
 <p>{{ post.description | default: post.excerpt | strip_html | truncate: 150 | escape }}</p></article>
+{% else %}
+<p>아직 등록된 글이 없습니다.</p>
 {% endfor %}

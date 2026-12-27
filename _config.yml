@@ -113,7 +113,7 @@ sidebar_categories:
   - name: Games
     children: [SRT 브리칭, 부루마카이브]
   - name: Research
-    children: [머신비전, SLAM, 로보틱스]
+    children: [머신비전, SLAM, 로보틱스, 가우시안 스플래팅]
 
 # boolean type, the global switch for TOC in posts.
 toc: true

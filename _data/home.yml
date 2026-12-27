@@ -17,6 +17,8 @@ research:
     unit: 강
   - category: SLAM
   - category: 로보틱스
+  - category: 가우시안 스플래팅
+    show_empty: true
 
 # Latest posts list at the bottom
 latest_title: 최신 글
