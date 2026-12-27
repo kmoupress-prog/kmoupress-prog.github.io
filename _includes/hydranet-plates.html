@@ -1,0 +1,75 @@
+<div id="hydra-plates" role="group" aria-label="두 표적의 분할 마스크와 깊이 비교">
+  <style>
+    #hydra-plates{--b-size:9.091%;--b-tone:hsl(193,65%,50%);max-width:620px;margin:1.6rem auto;padding:clamp(10px,3vw,22px);background:#f5f8f9;color:#213942;border:1px solid #dce6e8;border-radius:14px;font-size:15px;line-height:1.5;text-align:center;font-variant-numeric:tabular-nums}
+    #hydra-plates .hp-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;text-align:left}
+    #hydra-plates label{display:flex;align-items:center;gap:7px;cursor:pointer;margin:0}
+    #hydra-plates input{accent-color:#126d77;cursor:pointer;margin:0}
+    #hydra-plates input[type=range]{min-width:70px;flex:1;height:32px}
+    #hydra-plates input[type=checkbox]{width:17px;height:17px}
+    #hydra-plates output{font-size:17px;font-weight:700;color:#126d77}
+    #hydra-plates .hp-scene{display:flex;align-items:center;justify-content:space-around;aspect-ratio:220/100;background:#192f3d;border-radius:6px;margin:7px auto}
+    #hydra-plates .hp-scene span{display:flex;align-items:center;justify-content:center;width:50%;height:100%}
+    #hydra-plates .hp-scene span:before{content:"";width:36.364%;aspect-ratio:1;background:#f6f8fb}
+    #hydra-plates .hp-scene span+span:before{width:calc(2 * var(--b-size))}
+    #hydra-plates .hp-input{width:48%;margin:16px auto 0}
+    #hydra-plates .hp-input .hp-scene{background:#e1e9ec}
+    #hydra-plates .hp-input .hp-scene span:before{background:#c45023}
+    #hydra-plates .hp-depth .hp-scene span:before{background:hsl(193,65%,66%)}
+    #hydra-plates .hp-depth .hp-scene span+span:before{background:var(--b-tone)}
+    #hydra-plates .hp-values{display:flex;font-size:clamp(11.5px,3.5vw,14px);color:#405b65;white-space:nowrap}
+    #hydra-plates .hp-values span{flex:1}
+    #hydra-plates .hp-trunk{margin:0 auto;width:fit-content;padding:9px 17px;border-radius:6px;background:#126d77;color:white;font-weight:700}
+    #hydra-plates .hp-line{width:0;height:14px;margin:0 auto;border-left:2px solid #7196a0}
+    #hydra-plates .hp-split{margin:0 auto 5px;width:52%;height:14px;box-sizing:border-box;border:2px solid #7196a0;border-bottom:none;border-radius:6px 6px 0 0}
+    #hydra-plates .hp-heads{display:grid;grid-template-columns:48% 48%;justify-content:space-between}
+    #hydra-plates .hp-note{margin-top:16px;padding-top:12px;border-top:1px solid #d2e0e4;color:#405b65;font-size:13px}
+  </style>
+  <div class="hp-controls">
+    <label for="hp-z">B의 깊이</label>
+    <input type="range" id="hp-z" min="1" max="3" value="2" step="0.1">
+    <output for="hp-z" id="hp-z-value">2.0 m</output>
+  </div>
+  <label><input id="hp-wide" type="checkbox">B의 실제 폭을 200 mm로 늘리기</label>
+  <div class="hp-input">
+    <b>입력 영상</b>
+    <div class="hp-scene" aria-hidden="true"><span></span><span></span></div>
+    <div class="hp-values"><span>A · 40 px</span><span id="hp-width">B · 20 px</span></div>
+  </div>
+  <div class="hp-line"></div>
+  <div class="hp-trunk">Backbone · 특징 공유</div>
+  <div class="hp-line"></div><div class="hp-split"></div>
+  <div class="hp-heads">
+    <div>
+      <b>물체 분할 헤드</b>
+      <div class="hp-scene" aria-hidden="true"><span></span><span></span></div>
+      <div class="hp-values"><span>A · 표적</span><span>B · 표적</span></div>
+    </div>
+    <div class="hp-depth">
+      <b>깊이 추정 헤드</b>
+      <div class="hp-scene" aria-hidden="true"><span></span><span></span></div>
+      <div class="hp-values"><span>A · 1.0 m</span><span id="hp-depth">B · 2.0 m</span></div>
+    </div>
+  </div>
+  <div class="hp-note">핀홀 카메라로 계산한 정답 예시입니다. 깊이 그림에서 어두운 표적일수록 멀리 있습니다.</div>
+</div>
+<script>
+(function () {
+  const panel = document.getElementById('hydra-plates');
+  const slider = panel.querySelector('#hp-z');
+  const wide = panel.querySelector('#hp-wide');
+  function draw() {
+    const z = Number(slider.value);
+    const pixels = 400 * (wide.checked ? 0.2 : 0.1) / z;
+    const label = z.toFixed(1) + ' m';
+    panel.style.setProperty('--b-size', (100 * pixels / 220) + '%');
+    panel.style.setProperty('--b-tone', 'hsl(193,65%,' + (66 - 16 * (z - 1)) + '%)');
+    panel.querySelector('#hp-z-value').textContent = label;
+    slider.setAttribute('aria-valuetext', label);
+    panel.querySelector('#hp-width').textContent = 'B · ' + Number(pixels.toFixed(1)) + ' px';
+    panel.querySelector('#hp-depth').textContent = 'B · ' + label;
+  }
+  slider.addEventListener('input', draw);
+  wide.addEventListener('change', draw);
+  draw();
+})();
+</script>
