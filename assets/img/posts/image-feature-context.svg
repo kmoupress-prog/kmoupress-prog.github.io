@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="344" viewBox="0 0 800 344" role="img" aria-labelledby="title desc">
+  <title id="title">같은 패치, 다른 주변 장면</title>
+  <desc id="desc">두 장면의 파란 사각형 안에는 똑같은 상자의 오른쪽 모서리가 있다. 왼쪽은 모서리가 바닥까지 보이고 오른쪽은 컵이 아래쪽을 가린다.</desc>
+  <defs>
+    <linearGradient id="front" x2="0.8" y2="1">
+      <stop stop-color="#ffe3ab"/><stop offset="1" stop-color="#efb968"/>
+    </linearGradient>
+    <linearGradient id="mug">
+      <stop stop-color="#158076"/><stop offset=".25" stop-color="#37b4a0"/>
+      <stop offset=".77" stop-color="#28a193"/><stop offset="1" stop-color="#14847b"/>
+    </linearGradient>
+    <g id="scene">
+      <rect x="0" y="0" width="388" height="284" rx="16" fill="#eff4f8"/>
+      <path fill="#dee7ec" d="M0 197H388V268Q388 284 372 284H16Q0 284 0 268Z"/>
+      <path fill="#cad5db" d="M52 208L112 241H307L251 208Z"/>
+      <g stroke="#995c28" stroke-width="1.8" stroke-linejoin="round">
+        <path fill="#d29755" d="M53 45L108 71V236L53 208Z"/>
+        <path fill="#ffebbf" d="M53 45H197L252 71H108Z"/>
+        <path fill="url(#front)" d="M108 71H252V236H108Z"/>
+      </g>
+      <path fill="#d5984b" opacity=".65" d="M111 45H139L194 71H166Z"/>
+      <path fill="#c7893d" opacity=".7" d="M166 71H194V104L189 101 185 104 180 101 175 104 170 101 166 104Z"/>
+      <rect x="129" y="147" width="59" height="41" rx="3" fill="#fffaf0"/>
+      <path stroke="#866743" stroke-width="3" d="M138 157H173M138 165H158"/>
+      <path stroke="#866743" stroke-width="7" stroke-dasharray="2 2 1 2 4 2 1 2" d="M138 178H179"/>
+      <rect x="230" y="91" width="44" height="44" fill="none" stroke="#fff" stroke-width="7"/>
+      <rect x="230" y="91" width="44" height="44" fill="none" stroke="#205bc6" stroke-width="4"/>
+      <path fill="none" stroke="#205bc6" stroke-width="2" d="M276 93L299 68H346"/>
+      <text x="321" y="57" fill="#174793" text-anchor="middle" font-size="21" font-weight="700">패치</text>
+    </g>
+  </defs>
+  <g font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+    <g fill="#172e45" font-size="23" font-weight="700" text-anchor="middle">
+      <text x="194" y="35">상자만 있을 때</text>
+      <text x="606" y="35">컵이 앞에 있을 때</text>
+    </g>
+    <g transform="translate(0 56)"><use xlink:href="#scene"/></g>
+    <g transform="translate(412 56)">
+      <use xlink:href="#scene"/>
+      <ellipse cx="270" cy="254" rx="78" ry="12" fill="#b8cbd1"/>
+      <path d="M298 193C355 166 350 239 296 233" fill="none" stroke="#13766f" stroke-width="14"/>
+      <path d="M202 175V244C202 267 308 267 308 244V175Z" fill="url(#mug)" stroke="#146d69" stroke-width="1.8"/>
+      <ellipse cx="255" cy="175" rx="53" ry="15" fill="#a4dfcf" stroke="#146d69" stroke-width="1.8"/>
+      <ellipse cx="255" cy="175" rx="46" ry="10" fill="#126057"/>
+      <path d="M221 199V240" stroke="#7bd8c5" stroke-width="6" opacity=".65" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
